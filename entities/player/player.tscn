@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://drsvjxxib7dwj"]
+
+[ext_resource type="Script" uid="uid://dk8ky5fr3pqts" path="res://entities/player/player.gd" id="1_symyc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_abrql"]
+size = Vector2(16, 24)
+
+[node name="Player" type="CharacterBody2D" unique_id=77169455]
+motion_mode = 1
+script = ExtResource("1_symyc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1458276464]
+shape = SubResource("RectangleShape2D_abrql")
+
+[node name="Visuals" type="Node2D" parent="." unique_id=2081343680]
+
+[node name="PlaceholderSprite" type="ColorRect" parent="Visuals" unique_id=1347018172]
+offset_left = -8.0
+offset_top = -12.0
+offset_right = 8.0
+offset_bottom = 12.0
+color = Color(0.30980393, 0.56078434, 0.7294118, 1)
