@@ -2,8 +2,8 @@ class_name Player
 extends CharacterBody2D
 
 @export var speed: float = 80.0
-@export var acceleration: float = 120.0
-@export var friction: float = 160.0
+@export var acceleration: float = 240.0
+@export var friction: float = 240.0
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 

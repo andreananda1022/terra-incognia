@@ -328,9 +328,11 @@ animations = [{
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_a1qjk"]
 radius = 4.0
-height = 18.0
+height = 8.0
 
 [node name="Player" type="CharacterBody2D" unique_id=77169455]
+y_sort_enabled = true
+collision_layer = 2
 motion_mode = 1
 script = ExtResource("1_symyc")
 
@@ -339,13 +341,13 @@ sprite_frames = SubResource("SpriteFrames_7thud")
 animation = &"idle_down"
 frame = 2
 frame_progress = 0.7570865
+offset = Vector2(0, -12)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1005345611]
 limit_left = 0
 limit_top = 0
-limit_right = 320
-limit_bottom = 180
+limit_right = 640
+limit_bottom = 360
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1458276464]
-position = Vector2(0, 6)
 shape = SubResource("CapsuleShape2D_a1qjk")
