@@ -11,7 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://dgur8sld7kxmj" path="res://art/tilesets/tree_md.png" id="8_edb0y"]
 [ext_resource type="Texture2D" uid="uid://cp0ms86cyf7xv" path="res://art/tilesets/tree_sm.png" id="9_ba1ej"]
 [ext_resource type="PackedScene" uid="uid://drsvjxxib7dwj" path="res://entities/player/player.tscn" id="10_h740b"]
-[ext_resource type="Script" uid="uid://budqt00edao4i" path="res://levels/transition_to_test_map.gd" id="12_wthlr"]
+[ext_resource type="PackedScene" uid="uid://cori02l008qtl" path="res://entities/npcs/portal.tscn" id="12_wthlr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5rvne"]
 texture = ExtResource("1_h3i5o")
@@ -150,9 +150,8 @@ sources/5 = SubResource("TileSetAtlasSource_3j2wn")
 sources/6 = SubResource("TileSetAtlasSource_tehkj")
 sources/7 = SubResource("TileSetAtlasSource_02tmj")
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_cv0kj"]
-
 [node name="Temple" type="Node2D" unique_id=336441768]
+y_sort_enabled = true
 script = ExtResource("1_cv0kj")
 
 [node name="Ground" type="TileMapLayer" parent="." unique_id=388094371]
@@ -160,28 +159,24 @@ tile_map_data = PackedByteArray("AAAAAAAAAAACAAMAAAAAAAEAAAACAAMAAAABAAIAAAADAAY
 tile_set = SubResource("TileSet_mbk63")
 
 [node name="Props" type="TileMapLayer" parent="." unique_id=846276624]
+y_sort_enabled = true
 tile_map_data = PackedByteArray("AAAJAAMAAQABAAAAAAAGAAEAAAABAAAAAAAMAAEAAAAAAAEAAAAEAAYABAAAAAAAAAAGAAYABAAAAAAAAAANAAQABAAAAAAAAAAPAAAABAAAAAAAAAAPAAgAAgAAAAAAAAAHAAMABAAAAAAAAAAGAAMAAwAAAAAAAAADAAMAAwAAAAAAAAAAAAEAAwAAAAAAAAAJAAAAAwAAAAAAAAALAAMAAwAAAAAAAAAAAAgAAgAAAAAAAAADAAYAAgAAAAAAAAAIAAgAAgAAAAAAAAAMAAYAAgAAAAAAAAAOAAgAAgAAAAAAAAAPAAcAAgAAAAAAAAA=")
 tile_set = SubResource("TileSet_q1rd2")
 
 [node name="SpawnPoints" type="Node2D" parent="." unique_id=939047523]
 
 [node name="default" type="Marker2D" parent="SpawnPoints" unique_id=778673193]
-position = Vector2(136, 165)
+position = Vector2(454, 241)
 
-[node name="from_test_map" type="Marker2D" parent="SpawnPoints" unique_id=646626894]
-position = Vector2(474, 98)
+[node name="from_test_map" type="Marker2D" parent="SpawnPoints" unique_id=646626894 groups=["spawn_points"]]
+position = Vector2(196, 293)
 
 [node name="Player" parent="." unique_id=77169455 groups=["player"] instance=ExtResource("10_h740b")]
 position = Vector2(184, 168)
 
-[node name="TransitionToTestMap" type="Area2D" parent="." unique_id=596568067]
-position = Vector2(301, 54)
+[node name="Portal" parent="." unique_id=1498654051 instance=ExtResource("12_wthlr")]
+position = Vector2(196, 262)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("12_wthlr")
 target_scene = "uid://vxka4v023p63"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="TransitionToTestMap" unique_id=589348833]
-shape = SubResource("RectangleShape2D_cv0kj")
-
-[connection signal="body_entered" from="TransitionToTestMap" to="TransitionToTestMap" method="_on_body_entered"]
+target_spawn = &"from_temple"

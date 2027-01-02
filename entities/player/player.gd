@@ -42,3 +42,9 @@ func _update_animation() -> void:
 		animated_sprite.play("%s_up" % state)
 	elif facing_direction == Vector2.DOWN:
 		animated_sprite.play("%s_down" % state)
+
+func set_control_enabled(enabled: bool) -> void:
+	set_physics_process(enabled)
+	if not enabled:
+		velocity = Vector2.ZERO
+		animated_sprite.play(&"idle_down")

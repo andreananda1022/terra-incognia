@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://cori02l008qtl"]
+
+[ext_resource type="Texture2D" uid="uid://bas7l5pwdcql" path="res://art/portal.png" id="1_1sjbx"]
+[ext_resource type="Script" uid="uid://c1cyqc1swbk0c" path="res://entities/npcs/portal.gd" id="1_aymto"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aymto"]
+atlas = ExtResource("1_1sjbx")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h8a2r"]
+atlas = ExtResource("1_1sjbx")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ht17f"]
+atlas = ExtResource("1_1sjbx")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_67f3a"]
+atlas = ExtResource("1_1sjbx")
+region = Rect2(288, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ybjg1"]
+atlas = ExtResource("1_1sjbx")
+region = Rect2(384, 0, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4yxjs"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aymto")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h8a2r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ht17f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_67f3a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ybjg1")
+}],
+"loop": 0,
+"name": &"active",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1dv12"]
+radius = 35.0
+height = 88.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_sfwde"]
+font_size = 12
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Portal" type="Area2D" unique_id=1498654051]
+script = ExtResource("1_aymto")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=514710580]
+sprite_frames = SubResource("SpriteFrames_4yxjs")
+animation = &"active"
+offset = Vector2(0, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=585478355]
+position = Vector2(0, 32)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_1dv12")
+
+[node name="PromptLabel" type="Label" parent="." unique_id=1439844998]
+offset_left = 20.0
+offset_top = -1.43
+offset_right = 65.0
+offset_bottom = 15.5700035
+text = "Tekan E"
+label_settings = SubResource("LabelSettings_sfwde")
+horizontal_alignment = 1
+vertical_alignment = 1

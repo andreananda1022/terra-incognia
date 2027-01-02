@@ -17,7 +17,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 GameState="*uid://dbloiwvqody2k"
-SceneChanger="*uid://cnnp3jmp0p4y0"
+SceneTransition="*uid://3ewpa7wtp7jp"
 
 [display]
 
@@ -31,6 +31,7 @@ window/stretch/scale_mode="integer"
 [global_group]
 
 player=""
+spawn_points=""
 
 [gui]
 

@@ -16,7 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://cp0ms86cyf7xv" path="res://art/tilesets/tree_sm.png" id="8_mbk63"]
 [ext_resource type="Texture2D" uid="uid://bjmfbgv3glehq" path="res://art/tilesets/tree_md_shadow.png" id="13_ln2pj"]
 [ext_resource type="Texture2D" uid="uid://x5ff4j1bot8j" path="res://art/tilesets/tree_lg_shadow.png" id="14_mbk63"]
-[ext_resource type="Script" uid="uid://drpg360puxqbc" path="res://levels/transition_to_temple.gd" id="17_41wie"]
+[ext_resource type="PackedScene" uid="uid://cori02l008qtl" path="res://entities/npcs/portal.tscn" id="18_2hghj"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kbvng"]
 texture = ExtResource("1_6eklp")
@@ -201,8 +201,6 @@ sources/4 = SubResource("TileSetAtlasSource_x44ii")
 sources/5 = SubResource("TileSetAtlasSource_admp1")
 sources/6 = SubResource("TileSetAtlasSource_hmmxy")
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_mbk63"]
-
 [node name="TestMap" type="Node2D" unique_id=238870110]
 y_sort_enabled = true
 script = ExtResource("1_q1rd2")
@@ -223,22 +221,17 @@ tile_set = SubResource("TileSet_hoamm")
 [node name="SpawnPoints" type="Node2D" parent="." unique_id=2042555918]
 
 [node name="default" type="Marker2D" parent="SpawnPoints" unique_id=2116469222]
-position = Vector2(152, 198)
+position = Vector2(355, 130)
 
-[node name="from_temple" type="Marker2D" parent="SpawnPoints" unique_id=1367133151]
-position = Vector2(667, 137)
+[node name="from_temple" type="Marker2D" parent="SpawnPoints" unique_id=1367133151 groups=["spawn_points"]]
+position = Vector2(492, 312)
 
 [node name="Player" parent="." unique_id=77169455 groups=["player"] instance=ExtResource("1_piha8")]
 position = Vector2(377, 245)
 
-[node name="TransitionToTemple" type="Area2D" parent="." unique_id=1513216079]
-position = Vector2(550, 333)
+[node name="Portal" parent="." unique_id=1498654051 instance=ExtResource("18_2hghj")]
+position = Vector2(491, 282)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("17_41wie")
 target_scene = "uid://b7bf1h1ey0eys"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="TransitionToTemple" unique_id=1666956267]
-shape = SubResource("RectangleShape2D_mbk63")
-
-[connection signal="body_entered" from="TransitionToTemple" to="TransitionToTemple" method="_on_body_entered"]
+target_spawn = &"from_test_map"
